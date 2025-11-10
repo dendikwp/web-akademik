@@ -1,0 +1,80 @@
+{{ block("header_admin", "_blocks/header_admin.html") }}
+<div class="right_col" role="main">
+  <div class="row">
+    <div class="col-md-12 col-sm-12">
+      {% if messages != "" %}
+      <div class="alert alert-primary alert-dismissible fade show" role="alert">
+        {{ messages }}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      {% endif %}
+      <div class="x_panel">
+        <div class="x_title">
+          <h2>
+            <i class="fa fa-bullhorn"></i> Data Pengumuman <small></small>
+          </h2>
+          <p align="right">
+            <a type="button" class="btn btn-info btn btn-round" href="/pengumuman-add">
+              <i class="fa fa-plus-square"></i> Tambah
+            </a>
+          </p>
+          <div class="clearfix"></div>
+        </div>
+        <div class="x_content">
+          <div class="row">
+            <div class="col-sm-12">
+              <div class="card-box table-responsive">
+                <p class="text-muted font-13 m-b-30"></p>
+                <table id="datatable" class="table table-striped table-bordered" style="width: 100%">
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Judul</th>
+                      <th>Tanggal</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {% for key, data in pengumumanData %}
+                    <tr>
+                      <td>{{ key + 1 }}</td>
+                      <td>{{data.judul}}</td>
+                      <td>{{data.tanggal}}</td>
+                      <td>
+                        {% if data.hidden == 1 %} tampil {% else %} tidak tampil
+                        {% endif %}
+                      </td>
+                      <td>
+                        <a class="btn btn-info" href="/pengumuman-edit?id={{data.id}}">
+                          <i class="fa fa-pencil"></i>
+                        </a>
+                        <a href="/deletePengumuman?id={{data.id}}" class="btn btn-danger" type="button">
+                          <i class="fa fa-trash"></i>
+                        </a>
+                        {% if data.hidden != "0" %}
+                        <a href="/hidden-pengumuman?id={{data.id}}&sts=0" class="btn btn-warning" type="button">
+                          <i class="fa fa-eye-slash"></i>
+                        </a>
+                        {% endif %} {% if data.hidden != "1" %}
+                        <a href="/hidden-pengumuman?id={{data.id}}&sts=1" class="btn btn-success" type="button">
+                          <i class="fa fa-eye"></i>
+                        </a>
+                        {% endif %}
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{ block("footer_admin", "_blocks/footer_admin.html") }}

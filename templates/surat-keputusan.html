@@ -1,0 +1,45 @@
+{{ block("head", "_blocks/head.html") }}
+<div class="wrapper bgded overlay" style="background-image:url('images/demo/backgrounds/01.png');">
+    <div id="breadcrumb" class="hoc clear">
+        <h6 class="heading">Surat Keputusan</h6>
+        <br>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="#">Surat Keputusan</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="wrapper row2">
+    <section class="hoc container clear">
+        <div class="scrollable">
+            <table class="fl-table table-db">
+                <thead>
+                    <tr>
+                        <th width="50px">No</th>
+                        <th>Nama File</th>
+                        <th width="200px">Dokumen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for key,x in data %}
+                        <tr>
+                            <td>
+                                <center>{{key + 1}}</center>
+                            </td>
+                            <td>{{x.nama_file}}</td>
+                            <td>
+                                <center>
+                                    <a class="btn-download" href="/uploads/sk/{{x.files}}" target="_blank">
+                                        <i class="fa-cloud-download-alt fa-fw fas"></i> unduh
+                                    </a>
+                                </center>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                <tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{{ block("footer", "_blocks/footer.html") }}

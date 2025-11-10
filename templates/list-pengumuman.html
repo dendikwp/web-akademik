@@ -1,0 +1,62 @@
+{{ block("head", "_blocks/head.html") }}
+<div class="wrapper bgded overlay" style="background-image:url('images/demo/backgrounds/01.png');">
+  <div id="breadcrumb" class="hoc clear">
+    <h6 class="heading">Pengumuman Akademik</h6>
+    <br>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="#">Pengumuman</a></li>
+    </ul>
+  </div>
+</div>
+<div class="wrapper row2">
+  <section class="hoc container clear">
+    <ul class="nospace group latest">
+      {% if pengumumanAllData %}
+        {% for data in pengumumanAllData %}
+        <a href="/detail-pengumuman-{{data.id}}" style="color: black;">
+          {% if loop.index % 3 == 1 %}
+          <li class="one_third first">
+            {% else %}
+          <li class="one_third">
+            {% endif %}
+            <article>
+              <div class="excerpt">
+                <h6 class="heading">{{data.judul}}</h6>
+                <p>{{data.isi}} […]</p>
+                <ul class="meta">
+                  <li style="color: rgb(98, 98, 160);">
+                    <i class="fas fa-user rgtspace-5"></i>Admin | <i class="far fa-calendar-alt rgtspace-5"></i>
+                    {{data.tanggal}}
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </li>
+        </a>
+        {% endfor %}
+      {% else %}
+        <center>tidak ada pengumuman.</center>
+      {% endif %}
+    </ul>
+  </section>
+
+  {% if totalPages > 1 %}
+    <nav class="hoc container clear">
+      <ul class="pagination">
+        {% if currentPage > 1 %}
+          <li><a class="page-link" href="?page={{ currentPage - 1 }}">Previous</a></li>
+        {% endif %}
+
+        {% for page in 1..totalPages %}
+          <li {% if page == currentPage %} class="current"{% endif %} ><a class="page-link" href="?page={{ page }}">{{ page }}</a></li>
+        {% endfor %}
+
+        {% if currentPage < totalPages %}
+          <li><a class="page-link" href="?page={{ currentPage + 1 }}">Next</a></li>
+      {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+</div>
+{{ block("footer", "_blocks/footer.html") }}

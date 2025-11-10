@@ -1,0 +1,111 @@
+{{ block("head", "_blocks/head.html") }}
+<div class="wrapper bgded overlay" style="background-image:url('../images/demo/backgrounds/01.png');">
+    <div id="breadcrumb" class="hoc clear">
+        <h6 class="heading">Akreditasi</h6>
+        <br>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="#">Akreditasi</a></li>
+        </ul>
+    </div>
+</div>
+<div class="wrapper row3">
+    <main class="hoc container clear">
+        <div class="sidebar one_quarter first">
+            <h6>Institut Teknologi & Bisnis Asia Malang</h6>
+            <h6>Program Studi</h6>
+            <nav class="sdb_holder">
+                {% for x in data.menu %}
+                <ul>
+                    <li><a href="#">{{x.fakultas}}</a>
+                        <ul>
+                            {% for y in x.list_prodi %}
+                                <li><a href="/akreditasi?xcode={{y.kode}}">{{y.prodi}}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                </ul>
+                {% endfor %}
+            </nav>
+        </div>
+        {% if data.akreditasi.prodi != "" %}
+            <div class="content three_quarter">
+                <h1>
+                    List Akreditasi  {{data.akreditasi.prodi}}
+                </h1>
+                <div class="table-wrapper scrollable">
+                    <table class="fl-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tanggal Akreditasi</th>
+                                <th>Akreditasi</th>
+                                <th>Dokumen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if data.akreditasi.list|length != 0 %}
+                                {% for key, x in data.akreditasi.list %}
+                                <tr>
+                                    <td>
+                                        <center>{{ key + 1 }}</center>
+                                    </td>
+                                    <td>
+                                        <center>{{x.tanggal_berlaku}} - {{x.tanggal_berakhir}}</center>
+                                    </td>
+                                    <td>
+                                        <center>{{x.grade}}</center>
+                                    </td>
+                                    <td>
+                                        <center>
+                                            <a class="btn-download" href="/uploads/akreditasi/{{x.files}}" target="_blank">
+                                                <i class="fa-cloud-download-alt fa-fw fas"></i> unduh
+                                            </a>
+                                        </center>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="4">
+                                        <center>tidak ada akreditasi.</center>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        <tbody>
+                    </table>
+                </div>
+            </div>
+        {% else %}
+        <div class="content three_quarter">
+            <h1>
+                Pilih Program Studi di Menu.
+            </h1>
+            <div class="table-wrapper scrollable">
+                <table class="fl-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Tanggal Akreditasi</th>
+                            <th>Akreditasi</th>
+                            <th>Dokumen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="4">
+                                <center>tidak ada data dipilih.</center>
+                            </td>
+                        </tr>
+                    <tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+    </main>
+</div>
+
+<script>
+    function showDetailAkreditasi(data) {}
+</script>
+{{ block("footer", "_blocks/footer.html") }}

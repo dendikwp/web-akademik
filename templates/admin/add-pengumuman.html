@@ -1,0 +1,41 @@
+{{ block("header_admin", "_blocks/header_admin.html") }}
+<div class="right_col" role="main">
+    <div class="row">
+        <div class="col-md-12 col-sm-12">
+            <div class="x_panel">
+                <div class="x_content">
+                    <div class="col-12">
+                        <div class="col-md-12">
+                            <h2 class="mb-4">
+                                <i class="fa fa-bullhorn"></i> Tambah Pengumuman<small></small>
+                            </h2>
+                        </div>
+                        <form id="demo-form2" data-parsley-validate class="form-horizontal form-label-left"
+                            method="post" action="/addPengumuman">
+                            <div class="col-md-12 col-sm-12">
+                                <label>Judul :</label>
+                                <input name="judul" class="form-control" required />
+                            </div>
+                            <div class="col-md-12 col-sm-12 mt-3 mb-3">
+                                <label>Isi Pengumuman :</label>
+                                <textarea name="isi" id="add"></textarea>
+                            </div>
+                            <div class="col-md-12">
+                                <p align="right">
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fa fa-save"></i> Tambah
+                                    </button>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{ block("footer_admin", "_blocks/footer_admin.html") }}
+<script src="https://cdn.ckeditor.com/4.17.2/standard/ckeditor.js"></script>
+<script>
+    CKEDITOR.replace("add");
+</script>

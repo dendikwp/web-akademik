@@ -1,0 +1,25 @@
+version: 0.2
+phases:
+  pre_build:
+    commands:
+      - composer install
+  build:
+    commands:
+      - echo Build started on `date`
+  post_build:
+    commands:
+      - echo Build completed on `date`
+artifacts:
+  name: s3revision-{date}
+  files:
+    - public/**/*
+    - src/**/*
+    - package.json
+    - vendor/**/*
+    - appspec.yml
+    - scripts/**/*
+    - index.php
+    - composer.json
+    - composer.lock
+    - package-lock.json
+    - templates/**/*
